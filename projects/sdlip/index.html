@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SdLIP decouples visual representation into composer tokens for language-aligned semantics and patch tokens for spatial understanding within one vision encoder.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="What and Where: Side-Decoupled Language-Image Pre-Training">
+  <meta property="og:description" content="One encoder, two complementary token pathways for semantic and physical intelligence.">
+  <meta property="og:type" content="website">
+  <title>SdLIP — What and Where</title>
+  <link rel="icon" type="image/svg+xml" href="assets/sdlip-logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="SdLIP home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 6 33 12.3v15.4L20 34 7 27.7V12.3L20 6Z" fill="none" stroke="#344054" stroke-width="1.7" stroke-linejoin="round"></path>
+          <path d="M7 12.3 20 18.7l13-6.4M20 18.7V34M20 6v12.7" fill="none" stroke="#344054" stroke-width="1.7" stroke-linejoin="round"></path>
+          <rect x="4" y="4" width="11" height="11" rx="3" fill="#0064E0"></rect>
+          <rect x="25" y="25" width="11" height="11" rx="3" fill="#7A5195"></rect>
+        </svg>
+        <span>S<span class="brand-musical-d" aria-hidden="true">♪</span>LIP</span>
+      </a>
+      <div class="nav-links">
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#bibtex">BibTeX</a>
+      </div>
+      <a class="nav-note" href="https://sail.ai.hku.hk" target="_blank" rel="noopener noreferrer">SAIL Research</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-orb hero-orb-blue" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-purple" aria-hidden="true"></div>
+    <div class="container hero-content">
+      <p class="eyebrow">SdLIP · Vision Foundation Model</p>
+      <h1>
+        <span class="hero-title-main"><span class="word-what">What</span><span class="word-and">and</span><span class="word-where">Where</span><span class="title-colon">:</span></span>
+        <span class="hero-paper-title">Side-Decoupled Language-Image Pre-Training</span>
+        <span class="hero-title-sub">Two token pathways. One visual representation.</span>
+      </h1>
+
+      <div class="authors" aria-label="Authors">
+        <span><a href="https://almoonysl.github.io" target="_blank" rel="noopener noreferrer">Jinghua Hou</a><sup>1</sup></span>
+        <span><a href="https://happinesslz.github.io/" target="_blank" rel="noopener noreferrer">Zhe Liu</a><sup>1,†</sup></span>
+        <span><a href="https://innovator-zero.github.io/" target="_blank" rel="noopener noreferrer">Yuxiang Lu</a><sup>1</sup></span>
+        <span><a href="https://huster-yzy.github.io/" target="_blank" rel="noopener noreferrer">Zhenya Yang</a><sup>1</sup></span>
+        <span><a href="https://i.cs.hku.hk/~hszhao/" target="_blank" rel="noopener noreferrer">Hengshuang Zhao</a><sup>1,<svg class="email-icon" viewBox="0 0 20 16" aria-label="Corresponding author"><rect x="1" y="1" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"></rect><path d="m2 3 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></sup></span>
+      </div>
+      <div class="affiliation">
+        <img src="assets/hku_shield.svg" alt="" width="24" height="34">
+        <span><sup>1</sup> The University of Hong Kong</span>
+      </div>
+      <p class="author-note">† Project Lead &nbsp;·&nbsp; <svg class="email-icon" viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"></rect><path d="m2 3 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg> Corresponding Author</p>
+
+      <div class="hero-actions">
+        <a class="button button-secondary" href="https://arxiv.org/abs/xxx" target="_blank" rel="noopener noreferrer" title="arXiv placeholder link"><img src="assets/arxiv-icon.svg" alt="" width="13" height="18" aria-hidden="true">arXiv</a>
+        <a class="button button-secondary" href="https://github.com/AlmoonYsl/SdLIP" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="hero-charts">
+        <div class="hero-radar">
+          <div class="radar-panel">
+            <div class="radar-panel-header">
+              <div>
+                <p class="workspace-kicker">Overall performance</p>
+                <h3>Across five evaluation axes</h3>
+              </div>
+              <span class="hover-hint">Hover to inspect</span>
+            </div>
+            <div class="radar-wrap">
+              <svg id="radar-chart" viewBox="0 0 640 560" role="img" aria-labelledby="radar-title radar-description">
+                <title id="radar-title">Performance comparison radar chart</title>
+                <desc id="radar-description">Five-axis line radar comparing SdLIP, SigLIP2, DINOv3, and WebSSL on multimodal understanding, spatial intelligence, robotic intelligence, segmentation, and depth estimation. Axis-specific nonzero baselines emphasize method differences. Labels and tooltips show original scores.</desc>
+              </svg>
+              <div class="radar-tooltip" id="radar-tooltip" role="status" aria-live="polite" hidden></div>
+            </div>
+            <div class="radar-legend" id="radar-legend" aria-label="Radar methods"></div>
+          </div>
+        </div>
+
+        <aside class="spatial-panel" aria-labelledby="spatial-title">
+          <div class="spatial-panel-header">
+            <div>
+              <p class="workspace-kicker">Spatial intelligence</p>
+              <h3 id="spatial-title">Eight-benchmark comparison</h3>
+            </div>
+            <span class="hover-hint">Hover to enlarge</span>
+          </div>
+          <div class="spatial-grid" id="spatial-grid"></div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section abstract-section" id="abstract" aria-labelledby="abstract-title">
+      <div class="container container-narrow">
+        <div class="section-heading">
+          <p class="eyebrow">Abstract</p>
+          <h2 id="abstract-title">Semantic and spatial learning,<br>without the trade-off.</h2>
+        </div>
+        <p class="abstract-copy">Multimodal large language models predominantly rely on CLIP-style vision encoders, while physical intelligence also demands strong spatial representations. SdLIP decouples these capabilities into two interacting token sets within a single encoder: a full set of <span class="inline-token inline-token-patch">patch tokens</span> and a small set of learnable <span class="inline-token inline-token-composer">composer tokens</span>. Composer tokens are aligned to language through captioning supervision, while patch tokens are preserved through spatial alignment with a pre-trained SSL backbone. The result is a frozen vision encoder that transfers across dense prediction, multimodal understanding, spatial intelligence, and robotic manipulation.</p>
+
+        <div class="pca-heading">
+          <p class="workspace-kicker">Patch feature visualization</p>
+          <h3>Compare PCA features, side by side.</h3>
+          <p>Drag the divider to compare <strong>DINOv3</strong> on the left with <strong>SdLIP</strong> on the right.</p>
+          <p class="pca-open-hint">Click the original thumbnail to enlarge.</p>
+        </div>
+        <div class="pca-grid">
+          <figure class="pca-card">
+            <figcaption class="pca-card-header">
+              <div class="pca-scene"><img src="assets/pca-diagram-original.png" alt="" loading="lazy"><div><span class="pca-index">Scene 01</span><h4>Diagram</h4></div></div>
+              <span class="pca-drag">Drag ↔</span>
+            </figcaption>
+            <div class="pca-compare" style="--split: 50%">
+              <img class="pca-base" src="assets/pca-diagram-dino.png" alt="DINOv3 PCA features for a concept diagram" loading="lazy">
+              <div class="pca-overlay"><img src="assets/pca-diagram-sdlip.png" alt="SdLIP PCA features for a concept diagram" loading="lazy"></div>
+              <span class="pca-method-label pca-left">DINOv3</span><span class="pca-method-label pca-right">SdLIP</span>
+              <div class="pca-divider" aria-hidden="true"><span>‹ ›</span></div>
+              <input class="pca-range" type="range" min="0" max="100" value="50" step="1" aria-label="DINOv3 and SdLIP comparison for concept diagram">
+            </div>
+          </figure>
+
+          <figure class="pca-card">
+            <figcaption class="pca-card-header">
+              <div class="pca-scene"><img src="assets/pca-group-original.png" alt="" loading="lazy"><div><span class="pca-index">Scene 02</span><h4>GROUP</h4></div></div>
+              <span class="pca-drag">Drag ↔</span>
+            </figcaption>
+            <div class="pca-compare" style="--split: 50%">
+              <img class="pca-base" src="assets/pca-group-dino.png" alt="DINOv3 PCA features for the GROUP OCR example" loading="lazy">
+              <div class="pca-overlay"><img src="assets/pca-group-sdlip.png" alt="SdLIP PCA features for the GROUP OCR example" loading="lazy"></div>
+              <span class="pca-method-label pca-left">DINOv3</span><span class="pca-method-label pca-right">SdLIP</span>
+              <div class="pca-divider" aria-hidden="true"><span>‹ ›</span></div>
+              <input class="pca-range" type="range" min="0" max="100" value="50" step="1" aria-label="DINOv3 and SdLIP comparison for GROUP OCR example">
+            </div>
+          </figure>
+
+          <figure class="pca-card">
+            <figcaption class="pca-card-header">
+              <div class="pca-scene"><img src="assets/pca-book-original.png" alt="" loading="lazy"><div><span class="pca-index">Scene 03</span><h4>Book cover</h4></div></div>
+              <span class="pca-drag">Drag ↔</span>
+            </figcaption>
+            <div class="pca-compare" style="--split: 50%">
+              <img class="pca-base" src="assets/pca-book-dino.png" alt="DINOv3 PCA features for a book cover" loading="lazy">
+              <div class="pca-overlay"><img src="assets/pca-book-sdlip.png" alt="SdLIP PCA features for a book cover" loading="lazy"></div>
+              <span class="pca-method-label pca-left">DINOv3</span><span class="pca-method-label pca-right">SdLIP</span>
+              <div class="pca-divider" aria-hidden="true"><span>‹ ›</span></div>
+              <input class="pca-range" type="range" min="0" max="100" value="50" step="1" aria-label="DINOv3 and SdLIP comparison for book cover">
+            </div>
+          </figure>
+
+          <figure class="pca-card">
+            <figcaption class="pca-card-header">
+              <div class="pca-scene"><img src="assets/pca-phone-original.png" alt="" loading="lazy"><div><span class="pca-index">Scene 04</span><h4>Phone</h4></div></div>
+              <span class="pca-drag">Drag ↔</span>
+            </figcaption>
+            <div class="pca-compare" style="--split: 50%">
+              <img class="pca-base" src="assets/pca-phone-dino.png" alt="DINOv3 PCA features for a phone screen" loading="lazy">
+              <div class="pca-overlay"><img src="assets/pca-phone-sdlip.png" alt="SdLIP PCA features for a phone screen" loading="lazy"></div>
+              <span class="pca-method-label pca-left">DINOv3</span><span class="pca-method-label pca-right">SdLIP</span>
+              <div class="pca-divider" aria-hidden="true"><span>‹ ›</span></div>
+              <input class="pca-range" type="range" min="0" max="100" value="50" step="1" aria-label="DINOv3 and SdLIP comparison for phone screen">
+            </div>
+          </figure>
+
+          <figure class="pca-card">
+            <figcaption class="pca-card-header">
+              <div class="pca-scene"><img src="assets/pca-giraffe-original.png" alt="" loading="lazy"><div><span class="pca-index">Scene 05</span><h4>Giraffe</h4></div></div>
+              <span class="pca-drag">Drag ↔</span>
+            </figcaption>
+            <div class="pca-compare" style="--split: 50%">
+              <img class="pca-base" src="assets/pca-giraffe-dino.png" alt="DINOv3 PCA features for a giraffe" loading="lazy">
+              <div class="pca-overlay"><img src="assets/pca-giraffe-sdlip.png" alt="SdLIP PCA features for a giraffe" loading="lazy"></div>
+              <span class="pca-method-label pca-left">DINOv3</span><span class="pca-method-label pca-right">SdLIP</span>
+              <div class="pca-divider" aria-hidden="true"><span>‹ ›</span></div>
+              <input class="pca-range" type="range" min="0" max="100" value="50" step="1" aria-label="DINOv3 and SdLIP comparison for giraffe">
+            </div>
+          </figure>
+
+          <figure class="pca-card">
+            <figcaption class="pca-card-header">
+              <div class="pca-scene"><img src="assets/pca-train-original.png" alt="" loading="lazy"><div><span class="pca-index">Scene 06</span><h4>Train</h4></div></div>
+              <span class="pca-drag">Drag ↔</span>
+            </figcaption>
+            <div class="pca-compare" style="--split: 50%">
+              <img class="pca-base" src="assets/pca-train-dino.png" alt="DINOv3 PCA features for a train" loading="lazy">
+              <div class="pca-overlay"><img src="assets/pca-train-sdlip.png" alt="SdLIP PCA features for a train" loading="lazy"></div>
+              <span class="pca-method-label pca-left">DINOv3</span><span class="pca-method-label pca-right">SdLIP</span>
+              <div class="pca-divider" aria-hidden="true"><span>‹ ›</span></div>
+              <input class="pca-range" type="range" min="0" max="100" value="50" step="1" aria-label="DINOv3 and SdLIP comparison for train">
+            </div>
+          </figure>
+
+          <figure class="pca-card">
+            <figcaption class="pca-card-header">
+              <div class="pca-scene"><img src="assets/pca-night-original.png" alt="" loading="lazy"><div><span class="pca-index">Scene 07</span><h4>Night road</h4></div></div>
+              <span class="pca-drag">Drag ↔</span>
+            </figcaption>
+            <div class="pca-compare" style="--split: 50%">
+              <img class="pca-base" src="assets/pca-night-dino.png" alt="DINOv3 PCA features for a night road" loading="lazy">
+              <div class="pca-overlay"><img src="assets/pca-night-sdlip.png" alt="SdLIP PCA features for a night road" loading="lazy"></div>
+              <span class="pca-method-label pca-left">DINOv3</span><span class="pca-method-label pca-right">SdLIP</span>
+              <div class="pca-divider" aria-hidden="true"><span>‹ ›</span></div>
+              <input class="pca-range" type="range" min="0" max="100" value="50" step="1" aria-label="DINOv3 and SdLIP comparison for night road">
+            </div>
+          </figure>
+
+          <figure class="pca-card">
+            <figcaption class="pca-card-header">
+              <div class="pca-scene"><img src="assets/pca-statue-original.png" alt="" loading="lazy"><div><span class="pca-index">Scene 08</span><h4>Sculpture</h4></div></div>
+              <span class="pca-drag">Drag ↔</span>
+            </figcaption>
+            <div class="pca-compare" style="--split: 50%">
+              <img class="pca-base" src="assets/pca-statue-dino.png" alt="DINOv3 PCA features for a sculpture" loading="lazy">
+              <div class="pca-overlay"><img src="assets/pca-statue-sdlip.png" alt="SdLIP PCA features for a sculpture" loading="lazy"></div>
+              <span class="pca-method-label pca-left">DINOv3</span><span class="pca-method-label pca-right">SdLIP</span>
+              <div class="pca-divider" aria-hidden="true"><span>‹ ›</span></div>
+              <input class="pca-range" type="range" min="0" max="100" value="50" step="1" aria-label="DINOv3 and SdLIP comparison for sculpture">
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section method-section" id="method" aria-labelledby="method-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Method</p>
+          <h2 id="method-title">Decoupled objectives.<br>Shared attention.</h2>
+          <p class="section-lede">Composer and patch tokens receive different supervision, but continue to exchange information inside every Transformer block.</p>
+        </div>
+
+        <div class="method-workspace framework-workspace">
+          <div class="workspace-header">
+            <div>
+              <p class="workspace-kicker">Biological inspiration</p>
+              <h3>From dual visual pathways to visual tokens</h3>
+              <p>Ventral “what” and dorsal “where” pathways are abstracted into composer and patch tokens, which interact through shared attention.</p>
+            </div>
+          </div>
+
+          <div class="flow-canvas biological-flow">
+            <svg class="flow-svg" id="token-flow" viewBox="0 0 1200 560" role="img" aria-labelledby="flow-description">
+              <desc id="flow-description">On the left, a cat image enters a brain, which produces a semantic output cat and a spatial output about 0.5m away from me. On the right, an independent SdLIP schematic shows compact composer and patch tokens entering a smaller encoder and exchanging information. The brain and network are intentionally not connected.</desc>
+              <defs>
+                <linearGradient id="encoder-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F7FD"></stop><stop offset="1" stop-color="#F6F1FA"></stop></linearGradient>
+                <linearGradient id="brain-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#F5F3F9"></stop></linearGradient>
+                <filter id="flow-glow" x="-200%" y="-200%" width="400%" height="400%"><feGaussianBlur stdDeviation="2" result="blur"></feGaussianBlur><feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+                <marker id="flow-arrow-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#2F6FA3"></path></marker>
+                <marker id="flow-arrow-purple" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#7A5195"></path></marker>
+                <marker id="flow-arrow-gray" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#7A8494"></path></marker>
+                <marker id="brain-arrow-blue" markerWidth="5" markerHeight="5" refX="4.3" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#2F6FA3"></path></marker>
+                <marker id="brain-arrow-purple" markerWidth="5" markerHeight="5" refX="4.3" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#7A5195"></path></marker>
+                <clipPath id="brain-clip"><path d="M128 88 C99 73 65 88 59 116 C30 121 21 155 36 176 C16 202 29 234 54 240 C51 267 72 287 97 282 C111 302 139 303 154 286 C179 295 205 277 204 253 C229 242 236 212 220 192 C232 168 219 137 194 130 C187 103 157 84 128 88 Z"></path></clipPath>
+                <clipPath id="cat-clip"><rect x="10" y="205" width="90" height="100" rx="12"></rect></clipPath>
+                <path id="cat-input-path" d="M100 255H140"></path>
+                <path id="brain-where-output-path" d="M306 228 C335 228 360 210 385 210"></path>
+                <path id="brain-what-output-path" d="M308 300 C335 300 360 315 385 315"></path>
+                <path id="composer-input-path" d="M620 150 C640 150 670 215 730 230"></path>
+                <path id="patch-input-path" d="M620 370 C640 370 670 330 730 320"></path>
+                <path id="semantic-output-path" d="M870 270 C920 270 930 175 970 175"></path>
+                <path id="spatial-output-path" d="M870 270 C920 270 930 385 970 385"></path>
+              </defs>
+
+              <g class="module-panels" aria-hidden="true">
+                <rect x="5" y="20" width="505" height="510" rx="24" fill="none" stroke="#E4DDEA"></rect>
+                <rect x="520" y="20" width="675" height="510" rx="24" fill="none" stroke="#DCE4F0"></rect>
+              </g>
+
+              <g class="flow-group">
+                <use href="#cat-input-path" class="flow-base flow-cat" marker-end="url(#flow-arrow-gray)"></use><use href="#cat-input-path" class="flow-dashes flow-cat"></use>
+                <circle class="flow-particle particle-cat" r="3.5" filter="url(#flow-glow)"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#cat-input-path"></mpath></animateMotion></circle>
+                <use href="#brain-where-output-path" class="flow-base flow-write" marker-end="url(#flow-arrow-purple)"></use><use href="#brain-where-output-path" class="flow-dashes flow-write"></use>
+                <circle class="flow-particle particle-write" r="3.5" filter="url(#flow-glow)"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#brain-where-output-path"></mpath></animateMotion></circle>
+                <use href="#brain-what-output-path" class="flow-base flow-read" marker-end="url(#flow-arrow-blue)"></use><use href="#brain-what-output-path" class="flow-dashes flow-read"></use>
+                <circle class="flow-particle particle-read" r="3.5" filter="url(#flow-glow)"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#brain-what-output-path"></mpath></animateMotion></circle>
+                <use href="#composer-input-path" class="flow-base flow-read" marker-end="url(#flow-arrow-blue)"></use><use href="#composer-input-path" class="flow-dashes flow-read"></use>
+                <circle class="flow-particle particle-read" r="4.5" filter="url(#flow-glow)"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#composer-input-path"></mpath></animateMotion></circle>
+                <use href="#patch-input-path" class="flow-base flow-write" marker-end="url(#flow-arrow-purple)"></use><use href="#patch-input-path" class="flow-dashes flow-write"></use>
+                <circle class="flow-particle particle-write" r="4.5" filter="url(#flow-glow)"><animateMotion dur="3.5s" repeatCount="indefinite"><mpath href="#patch-input-path"></mpath></animateMotion></circle>
+                <use href="#semantic-output-path" class="flow-base flow-read" marker-end="url(#flow-arrow-blue)"></use><use href="#semantic-output-path" class="flow-dashes flow-read"></use>
+                <circle class="flow-particle particle-read" r="4" filter="url(#flow-glow)"><animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#semantic-output-path"></mpath></animateMotion></circle>
+                <use href="#spatial-output-path" class="flow-base flow-write" marker-end="url(#flow-arrow-purple)"></use><use href="#spatial-output-path" class="flow-dashes flow-write"></use>
+                <circle class="flow-particle particle-write" r="4" filter="url(#flow-glow)"><animateMotion dur="2.7s" repeatCount="indefinite"><mpath href="#spatial-output-path"></mpath></animateMotion></circle>
+              </g>
+
+              <g class="input-image">
+                <image href="assets/method-cat.png" x="10" y="205" width="90" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#cat-clip)" aria-label="Cat input to the brain"></image>
+                <rect x="10" y="205" width="90" height="100" rx="12" fill="none" stroke="#D8DFEC"></rect>
+                <text class="svg-subtitle" x="10" y="330">visual input</text>
+              </g>
+
+              <g class="brain-panel">
+                <text class="svg-eyebrow" x="40" y="45">BIOLOGICAL DUAL PATHWAYS</text>
+                <g transform="translate(110,65)">
+                  <g clip-path="url(#brain-clip)">
+                    <rect x="20" y="75" width="220" height="135" fill="#7A5195" fill-opacity=".065"></rect>
+                    <rect x="20" y="210" width="220" height="110" fill="#2F6FA3" fill-opacity=".055"></rect>
+                  </g>
+                  <path class="brain-outline" d="M128 88 C99 73 65 88 59 116 C30 121 21 155 36 176 C16 202 29 234 54 240 C51 267 72 287 97 282 C111 302 139 303 154 286 C179 295 205 277 204 253 C229 242 236 212 220 192 C232 168 219 137 194 130 C187 103 157 84 128 88 Z"></path>
+                  <path class="brain-detail" d="M127 91 C117 133 137 165 125 202 C113 238 128 266 119 292 M67 133 C87 121 110 133 115 150 M51 181 C74 168 96 180 104 197 M65 245 C85 231 106 241 112 257 M143 116 C161 103 183 116 185 135 M146 174 C167 157 195 171 199 191 M139 269 C157 256 179 262 187 276"></path>
+                  <path class="brain-path brain-where" d="M62 186 C98 148 154 138 196 163" marker-end="url(#brain-arrow-purple)"></path>
+                  <path class="brain-path brain-what" d="M66 229 C104 264 158 267 198 235" marker-end="url(#brain-arrow-blue)"></path>
+                  <text class="brain-label label-where" x="125" y="76" text-anchor="middle">Dorsal · Where</text>
+                  <text class="brain-label label-what" x="125" y="340" text-anchor="middle">Ventral · What</text>
+                  <text class="svg-subtitle" x="42" y="366">Visual pathways in the brain</text>
+                </g>
+                <text class="brain-output label-where" x="400" y="210"><tspan x="400" dy="0">about 0.5m</tspan><tspan x="400" dy="20">away from me</tspan></text>
+                <text class="brain-output label-what" x="400" y="320">cat</text>
+              </g>
+
+              <g class="abstract-tokens">
+                <text class="svg-eyebrow" x="540" y="45">TOKEN ABSTRACTION</text>
+                <text class="svg-label label-what" x="540" y="90">Composer tokens</text>
+                <text class="svg-subtitle" x="540" y="112">What · global semantics</text>
+                <rect x="570" y="120" width="60" height="98" rx="10" fill="none" stroke="#A8B4C7" stroke-width="1.4" stroke-dasharray="5 5"></rect>
+                <rect x="570" y="270" width="60" height="186" rx="10" fill="none" stroke="#A8B4C7" stroke-width="1.4" stroke-dasharray="5 5"></rect>
+                <g class="composer-token-stack" fill="#EAF4FC" stroke="#2F6FA3" stroke-width="1.3">
+                  <rect x="585" y="133" width="30" height="28" rx="6"></rect><rect x="585" y="177" width="30" height="28" rx="6"></rect>
+                </g>
+                <g class="patch-token-stack" fill="#F1EDF7" stroke="#7A5195" stroke-width="1.3">
+                  <rect x="585" y="283" width="30" height="28" rx="6"></rect><rect x="585" y="327" width="30" height="28" rx="6"></rect>
+                  <rect x="585" y="371" width="30" height="28" rx="6"></rect><rect x="585" y="415" width="30" height="28" rx="6"></rect>
+                </g>
+                <text class="svg-label label-where" x="540" y="480">Patch tokens</text>
+                <text class="svg-subtitle" x="540" y="502">Where · spatial structure</text>
+              </g>
+
+              <g class="shared-encoder">
+                <text class="svg-eyebrow" x="730" y="45">SHARED ENCODER</text>
+                <rect x="730" y="190" width="140" height="160" rx="16" fill="url(#encoder-fill)" stroke="#D8DFEC"></rect>
+                <text class="encoder-title" x="800" y="281" text-anchor="middle">SdLIP</text>
+              </g>
+
+              <g class="alignment-outputs">
+                <text class="svg-eyebrow" x="970" y="45">DECOUPLED ALIGNMENT</text>
+                <rect x="970" y="120" width="210" height="110" rx="16" fill="none" stroke="#C5D9EA"></rect>
+                <text class="svg-label label-what" x="990" y="151">Semantic alignment</text>
+                <text class="svg-subtitle" x="990" y="175">Composer → caption head</text>
+                <rect x="990" y="190" width="78" height="23" rx="11" fill="#E2EEF8"></rect><text class="flow-note note-blue" x="1029" y="206" text-anchor="middle">CAPTION</text>
+                <rect x="970" y="330" width="210" height="110" rx="16" fill="none" stroke="#DDD0E6"></rect>
+                <text class="svg-label label-where" x="990" y="361">Spatial alignment</text>
+                <text class="svg-subtitle" x="990" y="385">Patch → SSL target</text>
+                <rect x="990" y="400" width="78" height="23" rx="11" fill="#E9E0F0"></rect><text class="flow-note note-purple" x="1029" y="416" text-anchor="middle">SPATIAL</text>
+              </g>
+            </svg>
+          </div>
+          <p class="flow-scroll-hint">Swipe horizontally to explore the full schematic.</p>
+        </div>
+
+        <div class="method-cards">
+          <article class="method-card card-blue">
+            <span class="card-number">01</span>
+            <h3>Decoupled visual tokens</h3>
+            <p>A small set of class-initialized composer tokens is concatenated with the full patch sequence. Shared self-attention preserves bidirectional exchange while giving each token set a distinct role.</p>
+          </article>
+          <article class="method-card card-purple">
+            <span class="card-number">02</span>
+            <h3>Semantic alignment</h3>
+            <p>Only composer tokens are projected into a frozen caption head. Generative captioning supplies dense, compositional language supervision without directly pulling patch tokens toward global semantics.</p>
+          </article>
+          <article class="method-card card-teal">
+            <span class="card-number">03</span>
+            <h3>Spatial alignment</h3>
+            <p>A shallow projector anchors patch features to a frozen SSL teacher. This lightweight constraint preserves spatial structure while allowing shared attention to improve beyond the teacher.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results-section" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Results</p>
+          <h2 id="results-title">One encoder. No trade-off.</h2>
+          <p class="section-lede">Controlled comparisons across <strong class="benchmark-count">32</strong> benchmarks with four frozen vision encoders. Higher values are better except AbsRel, where lower is better.</p>
+        </div>
+
+        <div class="benchmark-groups">
+          <section class="benchmark-group">
+            <div class="benchmark-group-header"><h3>Spatial intelligence</h3><p>8 benchmarks · 800K spatial fine-tuning</p></div>
+            <!-- <div class="benchmark-grid" data-benchmark-grid="spatial"></div> -->
+            <div class="result-radar" data-result-radar="spatial"></div>
+          </section>
+          <section class="benchmark-group">
+            <div class="benchmark-group-header"><h3>Multimodal understanding</h3><p>18 VQA benchmarks</p></div>
+            <!-- <div class="benchmark-grid benchmark-grid-vqa" data-benchmark-grid="vqa"></div> -->
+            <div class="result-radar result-radar-vqa" data-result-radar="vqa"></div>
+          </section>
+          <section class="benchmark-group">
+            <div class="benchmark-group-header"><h3>Robotic intelligence</h3><p>LIBERO and CALVIN</p></div>
+            <!-- <div class="benchmark-grid" data-benchmark-grid="libero"></div> -->
+            <!-- <div class="benchmark-grid" data-benchmark-grid="calvin"></div> -->
+            <div class="result-radar" data-result-radar="robotic"></div>
+          </section>
+          <section class="benchmark-group">
+            <div class="benchmark-group-header"><h3>Dense prediction</h3><p>Depth estimation and semantic segmentation</p></div>
+            <!-- <div class="benchmark-grid" data-benchmark-grid="depth"></div> -->
+            <!-- <div class="benchmark-grid" data-benchmark-grid="segmentation"></div> -->
+            <div class="result-radar" data-result-radar="dense"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section citation-section" id="bibtex" aria-labelledby="citation-title">
+      <div class="container container-narrow">
+        <div class="citation-heading">
+          <div>
+            <p class="eyebrow">Citation</p>
+            <h2 id="citation-title">BibTeX</h2>
+          </div>
+          <button class="button button-secondary copy-button" id="copy-bibtex" type="button">Copy BibTeX</button>
+        </div>
+        <pre class="bibtex-block"><code id="bibtex-code">@article{hou2026sdlip,
+  title   = {What and Where: Side-Decoupled Language-Image Pre-Training},
+  author  = {Hou, Jinghua and Liu, Zhe and Lu, Yuxiang and Yang, Zhenya and Zhao, Hengshuang},
+  journal = {arXiv preprint arXiv:xxx},
+  year    = {2026}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="pca-dialog" id="pca-dialog" aria-labelledby="pca-dialog-title">
+    <div class="pca-dialog-shell">
+      <header class="pca-dialog-header">
+        <div>
+          <p class="workspace-kicker">Original &amp; comparison</p>
+          <h3 id="pca-dialog-title">PCA comparison</h3>
+        </div>
+        <button class="pca-dialog-close" id="pca-dialog-close" type="button" aria-label="Close comparison">×</button>
+      </header>
+      <div class="pca-dialog-body">
+        <figure class="pca-original">
+          <img id="pca-dialog-original" src="assets/pca-diagram-original.png" alt="Original scene">
+          <figcaption>Original image</figcaption>
+        </figure>
+        <div class="pca-dialog-comparison">
+          <div id="pca-dialog-slider"></div>
+          <p>Drag the divider to compare patch features.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top"><span>SdLIP</span></a>
+      <div class="footer-affiliation"><img src="assets/hku_shield.svg" alt="" width="20" height="28"><span>The University of Hong Kong</span></div>
+      <a class="back-to-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
