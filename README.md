@@ -17,6 +17,7 @@ Hi, I am a first-year PhD student at The University of Hong Kong, fortunately su
 
 ## News
 
+- **[2026]** SdLIP is released on arXiv. Code and weights are open-sourced!
 - **[2026]** DVD is released on arXiv.
 - **[2026]** Two papers (FASTER, StreamPI) accepted to **NeurIPS 2026**.
 - **[2025]** HybridTM accepted to **IROS 2025**.
@@ -27,6 +28,13 @@ Hi, I am a first-year PhD student at The University of Hong Kong, fortunately su
 ## Selected Publications
 
 (* indicates equal contribution)
+
+- ![thumbnail](projects/sdlip/assets/intro.png)
+  **[What and Where: Side-Decoupled Language-Image Pre-Training](https://arxiv.org/abs/2612.02243)**
+  *arXiv 2026*
+  **Jinghua Hou**, Zhe Liu, Yuxiang Lu, Zhenya Yang, Hengshuang Zhao
+  [Paper](https://arxiv.org/abs/2612.02243) [Page](https://almoonysl.github.io/projects/sdlip/) [Code](https://github.com/hku-sail/SdLIP)
+
 
 - ![thumbnail](projects/DVD/DVD_files/intro.png)
   **[DVD: Dynamic Vector Decoding for Efficient MLLM-based Perception](https://arxiv.org/abs/2610.12266)**
