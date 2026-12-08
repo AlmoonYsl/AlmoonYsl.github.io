@@ -11,7 +11,7 @@ Email: jinghuahou[at]connect.hku.hk
 
 ## About Me
 
-Hi, I am a first-year PhD student at The University of Hong Kong, fortunately supervised by Prof. Hengshuang Zhao. I received my Bachelor's and Master's degree from Huazhong University of Science and Technology (HUST) in 2022 and 2025. My current research focuses on Spatial Intelligence, World Model, and Embodied AI. My goal is to build intelligent robots capable of understanding and interacting with the physical world.
+Hi, I am a first-year PhD student at The University of Hong Kong (HKU), fortunately supervised by Prof. Hengshuang Zhao. I received my Bachelor's and Master's degree from Huazhong University of Science and Technology (HUST) in 2022 and 2025. My current research focuses on Spatial Intelligence, World Model, and Embodied AI. My goal is to build intelligent robots capable of understanding and interacting with the physical world.
 
 
 
