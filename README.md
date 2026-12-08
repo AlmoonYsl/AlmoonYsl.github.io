@@ -17,7 +17,8 @@ Hi, I am a first-year PhD student at The University of Hong Kong, fortunately su
 
 ## News
 
-- **[2026]** SdLIP is released on arXiv. Code and weights are open-sourced!
+- **[2026]** UniLION accepted to **TPAMI 2026**.
+- **[2026]** SdLIP is released on arXiv. Code and weights are open-sourced.
 - **[2026]** DVD is released on arXiv.
 - **[2026]** Two papers (FASTER, StreamPI) accepted to **NeurIPS 2026**.
 - **[2025]** HybridTM accepted to **IROS 2025**.
